@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Message For You 💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@700&family=Inter:wght@300;400;500&display=swap');
+
+  :root {
+    --pink: #ff6b9d;
+    --rose: #ff4081;
+    --lilac: #c77dff;
+    --soft-pink: #ffd6e7;
+    --cream: #fff0f6;
+    --deep: #1a0a10;
+    --gold: #ffd700;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+
+  body {
+    background: #0a0008;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ---- PARTICLE BG ---- */
+  #particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: var(--op); transform: scale(1.2); }
+  }
+  .petal {
+    position: absolute;
+    font-size: 14px;
+    animation: fall var(--fd) linear infinite;
+    opacity: 0.6;
+    animation-delay: var(--fdelay);
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ---- LETTER SECTIONS ---- */
+  .letter-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    scroll-snap-align: start;
+    overflow: hidden;
+  }
+
+  .letter-content {
+    text-align: center;
+    padding: 2rem;
+    opacity: 0;
+    transform: translateY(60px) scale(0.8);
+    transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .letter-content.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .big-letter {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(160px, 28vw, 320px);
+    line-height: 1;
+    background: linear-gradient(135deg, var(--pink), var(--lilac), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 40px rgba(255,107,157,0.5));
+    animation: letterPulse 3s ease-in-out infinite;
+    position: relative;
+    display: inline-block;
+  }
+  @keyframes letterPulse {
+    0%, 100% { filter: drop-shadow(0 0 30px rgba(255,107,157,0.4)); }
+    50% { filter: drop-shadow(0 0 60px rgba(199,125,255,0.7)); }
+  }
+
+  .letter-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 3vw, 20px);
+    color: rgba(255,214,231,0.7);
+    margin-top: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .letter-funny {
+    font-size: clamp(11px, 2vw, 14px);
+    color: rgba(255,200,220,0.5);
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  /* Decorative ring around letter */
+  .letter-ring {
+    position: absolute;
+    width: clamp(280px, 50vw, 500px);
+    height: clamp(280px, 50vw, 500px);
+    border-radius: 50%;
+    border: 1px solid rgba(255,107,157,0.2);
+    animation: ringRotate 20s linear infinite;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .letter-ring::before {
+    content: '✿ ✦ ♡ ✦ ✿ ✦ ♡ ✦ ';
+    position: absolute;
+    inset: -1rem;
+    font-size: 10px;
+    color: rgba(255,107,157,0.4);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  @keyframes ringRotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* Scroll hint */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    animation: bounce 2s ease-in-out infinite;
+    color: rgba(255,150,180,0.6);
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  .scroll-hint::before { content: '↓'; display: block; font-size: 20px; margin-bottom: 4px; }
+
+  /* ---- FULL TEXT SECTION ---- */
+  #full-text-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    scroll-snap-align: start;
+    padding: 4rem 2rem;
+  }
+  .full-text-box {
+    max-width: 700px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .full-text-box.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .full-text-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(28px, 7vw, 64px);
+    background: linear-gradient(135deg, var(--pink), var(--gold), var(--lilac));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+  .full-text-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 10vw, 90px);
+    background: linear-gradient(135deg, var(--gold), var(--pink), var(--lilac));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(255,215,0,0.4));
+    animation: namePulse 4s ease-in-out infinite;
+  }
+  @keyframes namePulse {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(255,215,0,0.3)); }
+    50% { filter: drop-shadow(0 0 50px rgba(255,107,157,0.6)); }
+  }
+  .full-text-tagline {
+    margin-top: 1.5rem;
+    font-size: clamp(13px, 2.5vw, 17px);
+    color: rgba(255,214,231,0.7);
+    line-height: 1.8;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  /* Edit name section */
+  #edit-controls {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+  }
+  #name-input {
+    background: rgba(255,107,157,0.1);
+    border: 1px solid rgba(255,107,157,0.4);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 16px;
+    outline: none;
+    font-family: 'Dancing Script', cursive;
+    width: 200px;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+  #name-input::placeholder { color: rgba(255,150,180,0.5); }
+  #name-input:focus { border-color: var(--pink); }
+
+  .add-letter-btn, .update-btn {
+    background: linear-gradient(135deg, var(--pink), var(--lilac));
+    border: none;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    transition: transform 0.2s, opacity 0.2s;
+    white-space: nowrap;
+  }
+  .add-letter-btn:hover, .update-btn:hover { transform: scale(1.05); opacity: 0.9; }
+
+  /* Letter chips */
+  #letter-chips {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .letter-chip {
+    background: rgba(255,107,157,0.15);
+    border: 1px solid rgba(255,107,157,0.3);
+    color: rgba(255,214,231,0.9);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .letter-chip:hover { background: rgba(255,107,157,0.3); transform: scale(1.1); }
+  .letter-chip .remove-chip {
+    margin-left: 6px;
+    opacity: 0.5;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .hint-text {
+    font-size: 12px;
+    color: rgba(255,150,180,0.5);
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+
+  /* ---- READY SECTION ---- */
+  #ready-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    scroll-snap-align: start;
+    padding: 2rem;
+    text-align: center;
+    gap: 2rem;
+  }
+  .ready-heading {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(32px, 7vw, 72px);
+    background: linear-gradient(135deg, var(--pink), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .ready-sub {
+    font-size: clamp(13px, 2.5vw, 17px);
+    color: rgba(255,214,231,0.6);
+    max-width: 400px;
+    line-height: 1.7;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+  #ready-btn {
+    background: linear-gradient(135deg, var(--pink), var(--rose), var(--lilac));
+    border: none;
+    color: white;
+    padding: 18px 48px;
+    border-radius: 50px;
+    font-size: clamp(18px, 4vw, 26px);
+    font-family: 'Dancing Script', cursive;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 40px rgba(255,64,129,0.5);
+    animation: btnPulse 2.5s ease-in-out infinite;
+  }
+  #ready-btn:hover { transform: scale(1.06); box-shadow: 0 0 60px rgba(255,64,129,0.7); }
+  @keyframes btnPulse {
+    0%, 100% { box-shadow: 0 0 30px rgba(255,64,129,0.4); }
+    50% { box-shadow: 0 0 60px rgba(199,125,255,0.6); }
+  }
+
+  /* ---- COUNTDOWN + VIDEO SECTION ---- */
+  #countdown-section {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    scroll-snap-align: start;
+    padding: 2rem;
+    text-align: center;
+    gap: 2rem;
+  }
+  #countdown-section.active { display: flex; }
+
+  #countdown-number {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(100px, 25vw, 220px);
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold), var(--pink), var(--lilac));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: countPop 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 0 40px rgba(255,107,157,0.6));
+  }
+  @keyframes countPop {
+    0% { transform: scale(0.3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .countdown-label {
+    font-size: clamp(13px, 3vw, 18px);
+    color: rgba(255,214,231,0.6);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: 'Playfair Display', serif;
+  }
+
+  #video-wrapper {
+    width: min(90vw, 700px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(255,107,157,0.4);
+    box-shadow: 0 0 60px rgba(255,64,129,0.3);
+    display: none;
+    position: relative;
+  }
+  #video-wrapper.show { display: block; }
+
+  #my-video {
+    width: 100%;
+    display: block;
+    border-radius: 18px;
+  }
+
+  .video-overlay-msg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(10,0,8,0.9));
+    padding: 1.5rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(16px, 4vw, 28px);
+    color: var(--soft-pink);
+    text-align: center;
+  }
+
+  /* Hearts burst */
+  .heart-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 20px;
+    animation: burstOut 1.5s ease-out forwards;
+  }
+  @keyframes burstOut {
+    0% { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(var(--rot)); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .big-letter { font-size: clamp(120px, 40vw, 200px); }
+    .letter-ring { display: none; }
+  }
+
+  /* section gradient overlays */
+  .letter-section:nth-child(odd) { background: radial-gradient(ellipse at center, rgba(255,107,157,0.06) 0%, transparent 70%); }
+  .letter-section:nth-child(even) { background: radial-gradient(ellipse at center, rgba(199,125,255,0.06) 0%, transparent 70%); }
+  #full-text-section { background: radial-gradient(ellipse at center, rgba(255,215,0,0.05) 0%, transparent 70%); }
+  #ready-section { background: radial-gradient(ellipse at center, rgba(255,64,129,0.08) 0%, transparent 70%); }
+  #countdown-section { background: radial-gradient(ellipse at center, rgba(199,125,255,0.08) 0%, transparent 70%); }
+
+  /* Dividers */
+  .section-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+    margin: 1rem auto;
+  }
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<!-- LETTER SECTIONS will be injected here by JS -->
+<div id="letter-sections-container"></div>
+
+<!-- FULL TEXT + EDIT SECTION -->
+<section id="full-text-section">
+  <div class="full-text-box" id="full-text-box">
+    <div class="full-text-title">Hello</div>
+    <div class="full-text-name" id="display-name">Name</div>
+    <div class="section-divider"></div>
+    <p class="full-text-tagline">
+      You are someone who makes the world a little warmer, a little brighter,<br>and a little more worth smiling in. ♡
+    </p>
+
+    <div id="edit-controls">
+      <input type="text" id="name-input" placeholder="Type a name..." maxlength="20" />
+      <button class="update-btn" onclick="updateName()">✦ Update Name</button>
+    </div>
+
+    <div id="letter-chips"></div>
+
+    <div style="margin-top:1.5rem; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="text" id="extra-letter-input" placeholder="Add letter..." maxlength="3" style="background:rgba(255,107,157,0.1);border:1px solid rgba(255,107,157,0.4);color:white;padding:8px 16px;border-radius:20px;font-size:15px;outline:none;width:130px;text-align:center;font-family:'Dancing Script',cursive;" />
+      <button class="add-letter-btn" onclick="addExtraLetter()">+ Add Alphabet</button>
+    </div>
+    <p class="hint-text">You can add extra letters to the scroll ✨</p>
+  </div>
+</section>
+
+<!-- READY SECTION -->
+<section id="ready-section">
+  <div class="ready-heading">Are you ready? 🌸</div>
+  <p class="ready-sub">Something very important is about to happen. Brace yourself. And no, you can't unprepare. 💅</p>
+  <button id="ready-btn" onclick="startCountdown()">💕 I'm Ready! 💕</button>
+</section>
+
+<!-- COUNTDOWN + VIDEO SECTION -->
+<section id="countdown-section">
+  <div id="countdown-number">3</div>
+  <div class="countdown-label" id="countdown-label">Get ready…</div>
+
+  <div id="video-wrapper">
+    <video id="my-video" controls playsinline>
+      <source src="song.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="video-overlay-msg" id="video-msg">🎵 You have too sing this song as per promise hehehe ♡</div>
+  </div>
+</section>
+
+<script>
+// ---- CONFIG ----
+const DEFAULT_NAME = "Name";
+const DEFAULT_LETTERS_TEXT = "Hello Name";
+
+// ---- STATE ----
+let currentName = DEFAULT_NAME;
+let lettersArray = [..."Hello "].concat([...DEFAULT_NAME]);
+// Filter out spaces for display sections
+function getDisplayLetters() {
+  return lettersArray.filter(l => l.trim() !== '');
+}
+
+// ---- PARTICLES ----
+function createParticles() {
+  const container = document.getElementById('particles');
+  const petals = ['🌸','✿','♡','✦','·'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = petals[Math.floor(Math.random() * petals.length)];
+    p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*-20}%;--fd:${6+Math.random()*10}s;--fdelay:-${Math.random()*10}s;`;
+    container.appendChild(p);
+  }
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random()*2+1;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${size}px;height:${size}px;--d:${2+Math.random()*4}s;--op:${0.3+Math.random()*0.5};animation-delay:-${Math.random()*5}s;`;
+    container.appendChild(s);
+  }
+}
+
+// ---- BUILD LETTER SECTIONS ----
+const funnyLines = [
+  "Yes, this whole section is just for one letter. Iconic.",
+  "Sending this letter with absolutely zero chill.",
+  "This one took a second to spell. Worth it.",
+  "Just one letter. Very mysterious. Very her.",
+  "This letter arrived via royal butterfly post.",
+  "Plot twist: this is the most important letter.",
+  "She saw this and said 'it me'. Correct.",
+  "The letter that started it all. 👀",
+  "Okay okay we're almost there bestie.",
+  "Almost done spelling… almost…",
+  "THE GRAND FINALE LETTER. ✨",
+  "You made it here? Respect.",
+  "Okay we ran out of letters but not love 💕",
+  "One more! Almost spelled it!!",
+  "Finale loading… please hold 🎀",
+];
+
+function buildLetterSections() {
+  const container = document.getElementById('letter-sections-container');
+  container.innerHTML = '';
+  const displayLetters = getDisplayLetters();
+  displayLetters.forEach((letter, i) => {
+    const section = document.createElement('section');
+    section.className = 'letter-section';
+    section.id = `section-${i}`;
+    const funny = funnyLines[i % funnyLines.length];
+    section.innerHTML = `
+      <div class="letter-ring"></div>
+      <div class="letter-content" id="lc-${i}">
+        <div class="big-letter">${letter}</div>
+        <div class="letter-subtitle">Letter ${i+1} of ${displayLetters.length}</div>
+        <div class="letter-funny">${funny}</div>
+      </div>
+      ${i < displayLetters.length - 1 ? '<div class="scroll-hint">scroll</div>' : ''}
+    `;
+    container.appendChild(section);
+  });
+}
+
+// ---- INTERSECTION OBSERVER ----
+function initObserver() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.letter-content, .full-text-box').forEach(el => observer.observe(el));
+}
+
+// ---- UPDATE NAME ----
+function updateName() {
+  const input = document.getElementById('name-input').value.trim();
+  if (!input) return;
+  currentName = input;
+  document.getElementById('display-name').textContent = currentName;
+
+  // Rebuild lettersArray: keep "Hello " + new name chars
+  lettersArray = [..."Hello "].concat([...currentName]);
+  buildLetterSections();
+  renderChips();
+  initObserver();
+  // scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---- ADD EXTRA LETTER ----
+function addExtraLetter() {
+  const input = document.getElementById('extra-letter-input');
+  const val = input.value.trim();
+  if (!val) return;
+  lettersArray.push(val[0].toUpperCase());
+  input.value = '';
+  buildLetterSections();
+  renderChips();
+  initObserver();
+}
+
+// ---- RENDER CHIPS ----
+function renderChips() {
+  const container = document.getElementById('letter-chips');
+  const displayLetters = getDisplayLetters();
+  container.innerHTML = '';
+  displayLetters.forEach((letter, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'letter-chip';
+    chip.innerHTML = `${letter}<span class="remove-chip" onclick="removeLetter(${i})">✕</span>`;
+    container.appendChild(chip);
+  });
+}
+
+function removeLetter(index) {
+  const displayLetters = getDisplayLetters();
+  if (displayLetters.length <= 1) return;
+  // Find and remove from original array
+  let count = -1;
+  for (let i = 0; i < lettersArray.length; i++) {
+    if (lettersArray[i].trim() !== '') count++;
+    if (count === index) { lettersArray.splice(i, 1); break; }
+  }
+  buildLetterSections();
+  renderChips();
+  initObserver();
+}
+
+// ---- HEARTS BURST ----
+function burstHearts(x, y) {
+  const emojis = ['💕','💖','💗','♡','✨','🌸','💫'];
+  for (let i = 0; i < 10; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-burst';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    const angle = Math.random() * 360;
+    const dist = 60 + Math.random() * 120;
+    h.style.cssText = `left:${x}px;top:${y}px;--tx:${Math.cos(angle)*dist}px;--ty:${Math.sin(angle)*dist}px;--rot:${Math.random()*360}deg;animation-delay:${Math.random()*0.3}s;`;
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2000);
+  }
+}
+
+document.addEventListener('click', e => {
+  if (e.target.id === 'ready-btn' || e.target.closest('#ready-btn')) return;
+  burstHearts(e.clientX, e.clientY);
+});
+
+// ---- COUNTDOWN ----
+function startCountdown() {
+  const section = document.getElementById('countdown-section');
+  section.classList.add('active');
+  section.scrollIntoView({ behavior: 'smooth' });
+
+  const numEl = document.getElementById('countdown-number');
+  const labelEl = document.getElementById('countdown-label');
+  const videoWrapper = document.getElementById('video-wrapper');
+  const video = document.getElementById('my-video');
+
+  let count = 3;
+  numEl.textContent = count;
+  numEl.style.animation = 'none';
+  void numEl.offsetWidth;
+  numEl.style.animation = 'countPop 1s cubic-bezier(0.34,1.56,0.64,1)';
+
+  // Show video early (hidden until autoplay)
+  videoWrapper.classList.add('show');
+
+  const labels = {3: 'Get ready…', 2: 'Almost there…', 1: "Here it comes!!!"};
+
+  const interval = setInterval(() => {
+    count--;
+    if (count > 0) {
+      numEl.style.animation = 'none';
+      void numEl.offsetWidth;
+      numEl.style.animation = 'countPop 1s cubic-bezier(0.34,1.56,0.64,1)';
+      numEl.textContent = count;
+      labelEl.textContent = labels[count];
+    } else {
+      clearInterval(interval);
+      numEl.style.animation = 'none';
+      void numEl.offsetWidth;
+      numEl.style.animation = 'countPop 0.8s cubic-bezier(0.34,1.56,0.64,1)';
+      numEl.textContent = '🌸';
+      labelEl.textContent = 'This is for you ♡';
+      video.play().catch(() => {});
+      // burst hearts
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => burstHearts(window.innerWidth/2, window.innerHeight/2), i*200);
+      }
+    }
+  }, 1200);
+}
+
+// ---- INIT ----
+createParticles();
+buildLetterSections();
+renderChips();
+
+// Observe after DOM ready
+setTimeout(() => {
+  initObserver();
+  // Also manually trigger visible for sections already in view
+  document.querySelectorAll('.letter-content, .full-text-box').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.8) el.classList.add('visible');
+  });
+}, 100);
+
+// Re-observe on scroll for letter sections
+window.addEventListener('scroll', () => {
+  document.querySelectorAll('.letter-content:not(.visible)').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.8) el.classList.add('visible');
+  });
+  const ftBox = document.getElementById('full-text-box');
+  if (ftBox && !ftBox.classList.contains('visible')) {
+    const rect = ftBox.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.8) ftBox.classList.add('visible');
+  }
+});
+</script>
+</body>
+</html>

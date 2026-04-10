@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>For Humema 🌸</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@200;300&display=swap" rel="stylesheet"/>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --pink:    #f472b6;
+  --rose:    #fb7185;
+  --purple:  #c084fc;
+  --soft:    #fce7f3;
+  --glow:    0 0 30px rgba(244,114,182,0.6), 0 0 60px rgba(244,114,182,0.25);
+}
+
+html, body {
+  background: #000;
+  color: #fff;
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--pink), var(--purple)); border-radius: 3px; }
+
+/* ── PARTICLES ── */
+#canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── PROGRESS BAR ── */
+#pbar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  box-shadow: var(--glow);
+  z-index: 999;
+  transition: width 0.15s linear;
+}
+
+/* ══════════════════════════════════════
+   SECTION 1 — "Are You Ready?" BUTTON
+══════════════════════════════════════ */
+#s-intro {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.intro-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.5rem, 1.2vw, 0.7rem);
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: rgba(244,114,182,0.4);
+  animation: fadein 2s ease forwards;
+}
+
+.intro-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 4vw, 2.8rem);
+  font-weight: 400;
+  color: rgba(252,231,243,0.7);
+  text-align: center;
+  padding: 0 1rem;
+  animation: fadein 2.5s ease forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+@keyframes fadein { to { opacity: 1; } }
+
+#ready-btn {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  letter-spacing: 0.4em;
+  color: var(--pink);
+  background: transparent;
+  border: 1px solid rgba(244,114,182,0.45);
+  padding: 1rem 2.8rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  transition: color 0.35s, border-color 0.35s, box-shadow 0.35s;
+  animation: pulse-glow 2.5s ease-in-out infinite, fadein 3s ease forwards;
+  animation-delay: 0s, 0.6s;
+  opacity: 0;
+}
+#ready-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(244,114,182,0.1), rgba(192,132,252,0.1));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#ready-btn:hover { color:#fff; border-color: var(--pink); box-shadow: var(--glow); }
+#ready-btn:hover::after { opacity: 1; }
+
+@keyframes pulse-glow {
+  0%,100% { box-shadow: 0 0 10px rgba(244,114,182,0.15); }
+  50%      { box-shadow: 0 0 30px rgba(244,114,182,0.4), 0 0 55px rgba(192,132,252,0.15); }
+}
+
+/* ══════════════════════════════════════
+   SECTION 2 — LETTER SECTIONS
+══════════════════════════════════════ */
+.letter-section {
+  position: relative;
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.letter-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(244,114,182,0.05) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.big-letter {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: clamp(7rem, 22vw, 18rem);
+  line-height: 1;
+  background: linear-gradient(155deg, #fff 0%, var(--soft) 30%, var(--pink) 65%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 22px rgba(244,114,182,0.55));
+  opacity: 0;
+  transform: translateY(60px) scale(0.75);
+  will-change: transform, opacity;
+}
+
+/* space = smaller dot */
+.big-letter.is-space {
+  font-size: clamp(2rem, 5vw, 4rem);
+  opacity: 0 !important;
+}
+
+.sec-num {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 3rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.45em;
+  color: rgba(244,114,182,0.2);
+  opacity: 0;
+}
+
+/* deco lines */
+.deco {
+  position: absolute;
+  width: 1px;
+  height: 35%;
+  background: linear-gradient(to bottom, transparent, rgba(244,114,182,0.25), transparent);
+  opacity: 0;
+}
+.deco.l { left: 7%; top: 32%; }
+.deco.r { right: 7%; top: 32%; }
+
+/* ══════════════════════════════════════
+   SECTION 3 — FULL TEXT REVEAL
+══════════════════════════════════════ */
+#s-fulltext {
+  position: relative;
+  z-index: 10;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#s-fulltext::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(244,114,182,0.08) 0%, transparent 70%);
+}
+
+.full-text-line {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  padding: 0 5vw;
+  background: linear-gradient(135deg, #fff 20%, var(--soft) 50%, var(--pink) 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(244,114,182,0.5));
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* ══════════════════════════════════════
+   SECTION 4 — COUNTDOWN
+══════════════════════════════════════ */
+#s-countdown {
+  position: relative;
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cd-num {
+  position: absolute;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(10rem, 28vw, 20rem);
+  font-weight: 700;
+  font-style: italic;
+  background: linear-gradient(135deg, var(--soft), var(--pink), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 40px rgba(244,114,182,0.7));
+  opacity: 0;
+  scale: 0.5;
+}
+
+.cd-label {
+  position: absolute;
+  bottom: 3rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(244,114,182,0.35);
+  opacity: 0;
+}
+
+/* ══════════════════════════════════════
+   SECTION 5 — VIDEO (LAST SECTION)
+══════════════════════════════════════ */
+#s-video {
+  position: relative;
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+#main-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vid-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════
+   SCROLL HINT
+══════════════════════════════════════ */
+#scroll-hint {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+#scroll-hint span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(244,114,182,0.35);
+}
+.sh-line {
+  width: 1px;
+  height: 35px;
+  background: linear-gradient(to bottom, rgba(244,114,182,0.5), transparent);
+  animation: sh 1.8s ease-in-out infinite;
+}
+@keyframes sh {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  49%  { transform: scaleY(1); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .deco { display: none; }
+  .big-letter { font-size: clamp(5rem, 30vw, 9rem); }
+  .full-text-line { font-size: clamp(1rem, 5vw, 1.6rem); }
+}
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<canvas id="canvas"></canvas>
+<!-- Progress -->
+<div id="pbar"></div>
+<!-- Scroll hint -->
+<div id="scroll-hint"><span>scroll</span><div class="sh-line"></div></div>
+
+<!-- ══ SECTION 1 — INTRO ══ -->
+<section id="s-intro">
+  <p class="intro-sub">a little something for you</p>
+  <h1 class="intro-title">something beautiful is waiting…</h1>
+  <button id="ready-btn">Are You Ready?</button>
+</section>
+
+<!-- ══ LETTER SECTIONS — auto-generated by JS ══ -->
+<div id="letters-container"></div>
+
+<!-- ══ FULL TEXT SECTION ══ -->
+<section id="s-fulltext">
+  <p class="full-text-line">Again Hii Sing This Song & Thanks in Advance ❤️</p>
+</section>
+
+<!-- ══ COUNTDOWN SECTION ══ -->
+<section id="s-countdown">
+  <span class="cd-num" id="cd3">3</span>
+  <span class="cd-num" id="cd2">2</span>
+  <span class="cd-num" id="cd1">1</span>
+  <span class="cd-num" id="cdgo" style="font-size:clamp(5rem,14vw,9rem);font-style:normal;letter-spacing:0.05em;">♡</span>
+  <p class="cd-label">get ready…</p>
+</section>
+
+<!-- ══ VIDEO SECTION (LAST) ══ -->
+<section id="s-video">
+  <video id="main-video" src="song.mp4" playsinline loop></video>
+  <div class="vid-overlay"></div>
+</section>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ──────────────────────────────────────
+   CONFIG — edit this text freely
+────────────────────────────────────── */
+const TEXT = "HHi Humema";  // ← change any letter/word here
+
+/* ──────────────────────────────────────
+   PARTICLES
+────────────────────────────────────── */
+(function(){
+  const c = document.getElementById('canvas');
+  const x = c.getContext('2d');
+  const COLS = ['#f472b6','#c084fc','#fb7185','#f9a8d4','#fff'];
+  let W, H, pts = [];
+
+  function resize(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+
+  class P {
+    constructor(){ this.init(true); }
+    init(fresh){
+      this.x = Math.random()*W;
+      this.y = fresh ? Math.random()*H : H+8;
+      this.r = Math.random()*1.3+0.3;
+      this.vy = Math.random()*0.45+0.1;
+      this.vx = (Math.random()-0.5)*0.25;
+      this.a  = Math.random()*0.55+0.1;
+      this.col= COLS[Math.floor(Math.random()*COLS.length)];
+      this.t  = Math.random()*Math.PI*2;
+      this.dt = Math.random()*0.018+0.004;
+    }
+    step(){ this.y-=this.vy; this.x+=this.vx; this.t+=this.dt; this.ca=this.a*(0.65+0.35*Math.sin(this.t)); if(this.y<-10) this.init(false); }
+    draw(){ x.save(); x.globalAlpha=this.ca; x.fillStyle=this.col; x.shadowColor=this.col; x.shadowBlur=7; x.beginPath(); x.arc(this.x,this.y,this.r,0,Math.PI*2); x.fill(); x.restore(); }
+  }
+
+  resize();
+  pts = Array.from({length:130},()=>new P());
+  (function loop(){ x.clearRect(0,0,W,H); pts.forEach(p=>{p.step();p.draw();}); requestAnimationFrame(loop); })();
+  window.addEventListener('resize', resize);
+})();
+
+/* ──────────────────────────────────────
+   BUILD LETTER SECTIONS
+────────────────────────────────────── */
+const lc = document.getElementById('letters-container');
+const chars = TEXT.split('');
+const total = chars.length;
+
+chars.forEach((ch, i) => {
+  const isSpace = ch === ' ';
+  const sec = document.createElement('section');
+  sec.className = 'letter-section';
+
+  sec.innerHTML = `
+    <div class="deco l"></div>
+    <div class="deco r"></div>
+    <span class="big-letter${isSpace?' is-space':''}">${isSpace ? '&nbsp;' : ch}</span>
+    <span class="sec-num">${String(i+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</span>
+  `;
+  lc.appendChild(sec);
+});
+
+/* ──────────────────────────────────────
+   PROGRESS BAR
+────────────────────────────────────── */
+ScrollTrigger.create({
+  trigger: document.body,
+  start: 'top top',
+  end: 'bottom bottom',
+  onUpdate: s => { document.getElementById('pbar').style.width = (s.progress*100)+'%'; }
+});
+
+/* ──────────────────────────────────────
+   LETTER SCROLL ANIMATIONS
+────────────────────────────────────── */
+document.querySelectorAll('.letter-section').forEach(sec => {
+  const letter = sec.querySelector('.big-letter');
+  const num    = sec.querySelector('.sec-num');
+  const decos  = sec.querySelectorAll('.deco');
+
+  gsap.to(letter, {
+    opacity: 1, y: 0, scale: 1,
+    duration: 0.85, ease: 'power3.out',
+    scrollTrigger: { trigger: sec, start: 'top 60%', end: 'top 15%', toggleActions: 'play reverse play reverse' }
+  });
+  gsap.to(num, {
+    opacity: 1, duration: 0.6, delay: 0.2,
+    scrollTrigger: { trigger: sec, start: 'top 58%', toggleActions: 'play reverse play reverse' }
+  });
+  gsap.to(decos, {
+    opacity: 1, duration: 0.8,
+    scrollTrigger: { trigger: sec, start: 'top 62%', toggleActions: 'play reverse play reverse' }
+  });
+  gsap.to(letter, {
+    y: -50, ease: 'none',
+    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 1.5 }
+  });
+});
+
+/* ──────────────────────────────────────
+   FULL TEXT REVEAL
+────────────────────────────────────── */
+gsap.to('.full-text-line', {
+  opacity: 1, y: 0,
+  duration: 1.2, ease: 'power3.out',
+  scrollTrigger: { trigger: '#s-fulltext', start: 'top 60%', toggleActions: 'play none play none' }
+});
+
+/* ──────────────────────────────────────
+   SCROLL HINT (show after intro click)
+────────────────────────────────────── */
+const hint = document.getElementById('scroll-hint');
+window.addEventListener('scroll', () => { hint.style.opacity = '0'; }, { once:true, passive:true });
+
+/* ──────────────────────────────────────
+   COUNTDOWN + VIDEO (scroll-triggered)
+────────────────────────────────────── */
+let countdownDone = false;
+
+ScrollTrigger.create({
+  trigger: '#s-countdown',
+  start: 'top 50%',
+  once: true,
+  onEnter: () => {
+    if (countdownDone) return;
+    countdownDone = true;
+    runCountdown();
+  }
+});
+
+function runCountdown() {
+  const label = document.querySelector('.cd-label');
+  const video = document.getElementById('main-video');
+  const ids = ['cd3','cd2','cd1','cdgo'];
+  let step = 0;
+
+  // show the "get ready" label
+  gsap.to(label, { opacity:1, duration:0.5 });
+
+  function next() {
+    if (step >= ids.length) {
+      // play video immediately
+      video.muted = false;
+      video.volume = 1;
+      const p = video.play();
+      if (p) p.catch(() => { video.muted = true; video.play(); });
+
+      // smooth scroll to video section
+      setTimeout(() => {
+        document.getElementById('s-video').scrollIntoView({ behavior: 'smooth' });
+      }, 400);
+      return;
+    }
+
+    const el = document.getElementById(ids[step]);
+    // enter
+    gsap.fromTo(el,
+      { opacity:0, scale:0.35, rotation: -8 },
+      { opacity:1, scale:1, rotation:0, duration:0.55, ease:'back.out(1.6)',
+        onComplete: () => {
+          // hold then exit
+          gsap.to(el, {
+            opacity:0, scale:1.8, rotation:5,
+            duration:0.4, delay: step<3 ? 0.6 : 0.5, ease:'power2.in',
+            onComplete: () => { step++; next(); }
+          });
+        }
+      }
+    );
+  }
+
+  next();
+}
+
+/* ──────────────────────────────────────
+   ARE YOU READY BUTTON
+────────────────────────────────────── */
+document.getElementById('ready-btn').addEventListener('click', () => {
+  // scroll to first letter section
+  const firstLetter = document.querySelector('.letter-section');
+  if (firstLetter) {
+    firstLetter.scrollIntoView({ behavior:'smooth' });
+    setTimeout(() => {
+      hint.style.opacity = '1';
+      // hide hint on next scroll
+      window.addEventListener('scroll', () => { hint.style.opacity='0'; }, { once:true, passive:true });
+    }, 800);
+  }
+});
+</script>
+</body>
+</html>
